@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Linux iCloud Drive
+GenericName=iCloud Drive folder
+GenericName[pl]=Folder iCloud Drive
+Comment=Your iCloud Drive files in a view-only folder
+Comment[pl]=Twoje pliki z iCloud Drive w folderze tylko do podglądu
+Exec=linux-icloud-drive
+Icon=io.github.jaro.LinuxIcloudDrive
+Terminal=false
+Categories=Network;FileTransfer;GTK;
+Keywords=icloud;drive;apple;iphone;files;pliki;chmura;
+StartupNotify=true
+StartupWMClass=io.github.jaro.LinuxIcloudDrive
+X-GNOME-UsesNotifications=true

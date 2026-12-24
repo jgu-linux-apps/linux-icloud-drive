@@ -1,0 +1,5 @@
+"""Linux iCloud Drive: a read-only iCloud Drive folder for GNOME."""
+APP_ID = "io.github.jaro.LinuxIcloudDrive"
+BIN_NAME = "linux-icloud-drive"
+APP_NAME = "Linux iCloud Drive"
+VERSION = "0.1.1"

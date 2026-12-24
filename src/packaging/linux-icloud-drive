@@ -1,0 +1,19 @@
+#!/bin/sh
+# Starts Linux iCloud Drive and explains a broken Python environment (usually after a system upgrade).
+PY=/opt/linux-icloud-drive/venv/bin/python
+minor() { "$1" -c 'import sys; print(sys.version_info[1])' 2>/dev/null; }
+if [ -z "$(minor "$PY")" ] || [ "$(minor "$PY")" != "$(minor python3)" ] || ! "$PY" -c 'import importlib.util as u, sys; sys.exit(not u.find_spec("pyicloud"))' 2>/dev/null; then
+    case "${LANGUAGE:-${LC_ALL:-${LC_MESSAGES:-$LANG}}}" in
+        pl*) MSG="Brakuje bibliotek aplikacji. Napraw to poleceniem: sudo dpkg-reconfigure linux-icloud-drive" ;;
+        *)   MSG="The app's libraries are missing. Repair it with: sudo dpkg-reconfigure linux-icloud-drive" ;;
+    esac
+    echo "$MSG" >&2
+    command -v notify-send >/dev/null 2>&1 && notify-send "Linux iCloud Drive" "$MSG"
+    exit 1
+fi
+export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/usr/lib/linux-icloud-drive
+# Started from a terminal the app detaches, so closing the terminal does not disconnect the folder.
+if [ -t 1 ] && [ -z "$DRIVE_FOREGROUND" ] && command -v setsid >/dev/null 2>&1; then
+    exec setsid -f "$PY" -m linux_icloud_drive "$@" >/dev/null 2>&1 </dev/null
+fi
+exec "$PY" -m linux_icloud_drive "$@"

@@ -1,0 +1,2 @@
+# The unofficial iCloud library, pinned to the version the app was tested with.
+pyicloud==2026.10.1

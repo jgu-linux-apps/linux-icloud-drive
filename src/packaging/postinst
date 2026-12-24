@@ -1,0 +1,27 @@
+#!/bin/sh
+# Builds the private Python environment of Linux iCloud Drive (install, dpkg-reconfigure, new system Python).
+set -e
+VENV=/opt/linux-icloud-drive/venv
+SHARE=/usr/share/linux-icloud-drive
+
+minor() { "$1" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null || true; }
+
+setup_venv() {
+    if [ -e "$VENV" ] && [ "$(minor "$VENV/bin/python")" != "$(minor python3)" ]; then
+        rm -rf "$VENV"
+    fi
+    [ -x "$VENV/bin/python" ] || { mkdir -p "${VENV%/*}"; python3 -m venv --system-site-packages "$VENV"; }
+    "$VENV/bin/pip" install --quiet --disable-pip-version-check --no-cache-dir \
+        -r "$SHARE/requirements.txt" -c "$SHARE/constraints.txt" || {
+        echo "WARNING: pyicloud could not be installed (no internet?)." >&2
+        echo "Finish with:  sudo dpkg-reconfigure linux-icloud-drive" >&2; }
+}
+
+case "$1" in
+    configure|reconfigure|triggered)
+        setup_venv
+        command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -qtf /usr/share/icons/hicolor 2>/dev/null || true
+        command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications 2>/dev/null || true
+        ;;
+esac
+exit 0
