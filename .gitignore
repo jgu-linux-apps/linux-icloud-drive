@@ -1,7 +1,6 @@
 *.deb
 dist/
 src/build/
-trial/
 __pycache__/
 *.py[cod]
 .venv/
